@@ -6,6 +6,17 @@ local whatsNewFrame = nil
 
 local changelog = {
     {
+        version = "2.9.0",
+        features = {
+            "WoW Forever support - MageTools now loads and works on Forever as well as TBC Anniversary and Classic Era, from the same download",
+            "Teleport: Dalaran on the popup (Forever)",
+            "/mgtapi command on Forever to check which game APIs are available",
+        },
+        fixes = {
+            "Trade Helper whisper detection now handles Forever's chat lockdown safely",
+        },
+    },
+    {
         version = "2.8.0",
         features = {
             "WoW Classic Era support - MageTools now loads and works on Era (1.15) as well as TBC Anniversary, from the same download",

@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.9.0
+- Add WoW Forever support - MageTools now loads and works on Forever as well as TBC Anniversary and Classic Era, from the same download
+- Add Teleport: Dalaran to the popup on Forever
+- Add `/mgtapi` on Forever to check which game APIs are available
+- Trade Helper whisper detection now handles Forever's chat lockdown safely
+
 ## v2.8.0
 - Add WoW Classic Era support - MageTools now loads and works on Era (1.15) as well as TBC Anniversary, from the same download
 - Fix Conjure Session Food and Water buttons doing nothing on Era
