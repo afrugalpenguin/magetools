@@ -10,20 +10,9 @@ local BUTTON_PADDING = 4
 local BLOCK_GAP = 6
 local BLOCK_COLS = 99  -- no wrapping, each category stays on one row
 
--- Scan the spellbook for the highest rank of a spell by name
+-- Highest known rank of a spell by name (per-client scan lives in Core / Compat_Forever)
 local function FindSpellInBook(targetName)
-    local foundID
-    local i = 1
-    while true do
-        local name = GetSpellBookItemName(i, BOOKTYPE_SPELL)
-        if not name then break end
-        if name == targetName then
-            local _, id = GetSpellBookItemInfo(i, BOOKTYPE_SPELL)
-            foundID = id  -- last match = highest rank
-        end
-        i = i + 1
-    end
-    return foundID
+    return MT:FindSpellInBook(targetName)
 end
 
 -- Delete the current mana gem from bags so a new one can be conjured
