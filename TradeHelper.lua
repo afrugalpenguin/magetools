@@ -44,6 +44,17 @@ function TH:MatchKeyword(msg)
     return nil
 end
 
+-- Forever hides chat text behind secret values while chat messaging is locked down
+local function IsSecret(v)
+    return issecretvalue ~= nil and issecretvalue(v)
+end
+
+-- Whispers can't be sent during a chat messaging lockdown (Forever); nil-safe on TBC and Era
+local function CanWhisper()
+    local lockdown = C_ChatInfo and C_ChatInfo.InChatMessagingLockdown
+    return not (lockdown and lockdown())
+end
+
 local function NotifyConjureSession()
     local cm = MT.modules["ConjureManager"]
     if cm and cm.UpdateSessionIfShown then
@@ -65,7 +76,7 @@ function TH:AddToQueue(name, request)
     self:UpdateQueueDisplay()
     NotifyConjureSession()
 
-    if MageToolsDB.autoReply then
+    if MageToolsDB.autoReply and CanWhisper() then
         local position = #queue
         local reqText = request
         if request == "both" then reqText = "food and water" end
@@ -80,7 +91,7 @@ end
 
 function TH:RemoveFromQueue(index)
     local entry = tremove(queue, index)
-    if entry and MageToolsDB.autoReply then
+    if entry and MageToolsDB.autoReply and CanWhisper() then
         SendChatMessage("Enjoy!", "WHISPER", nil, entry.name)
     end
     self:UpdateQueueDisplay()
@@ -301,6 +312,7 @@ function TH:OnEvent(event, ...)
     if event == "CHAT_MSG_WHISPER" then
         if not MageToolsDB.tradeHelperEnabled then return end
         local msg, sender = ...
+        if IsSecret(msg) or IsSecret(sender) then return end
         local request = self:MatchKeyword(msg)
         if request then
             -- Strip realm name if present
@@ -311,6 +323,7 @@ function TH:OnEvent(event, ...)
         if not MageToolsDB.tradeHelperEnabled then return end
         if MageToolsDB.listenPartyChat then
             local msg, sender = ...
+            if IsSecret(msg) or IsSecret(sender) then return end
             local request = self:MatchKeyword(msg)
             if request then
                 local name = strsplit("-", sender)

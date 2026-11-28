@@ -16,6 +16,8 @@ MT.TELEPORTS = {
     -- Shattrath (faction-specific spell IDs)
     { spellID = 33690, name = "Shattrath",    faction = "Alliance" },
     { spellID = 35715, name = "Shattrath",    faction = "Horde" },
+    -- WoW Forever only (level 50, both factions, no matching portal)
+    { spellID = 1297659, name = "Dalaran",    faction = "Neutral" },
 }
 
 MT.PORTALS = {

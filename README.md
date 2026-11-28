@@ -4,7 +4,7 @@
 
 # MageTools
 
-A mage utility addon for WoW TBC Anniversary. Handles portals, teleports, conjured item tracking, and trade distribution so you can focus on the important things — like pressing frostbolt.
+A mage utility addon for WoW TBC Anniversary, Classic Era and WoW Forever. Handles portals, teleports, conjured item tracking, and trade distribution so you can focus on the important things — like pressing frostbolt.
 
 ## Features
 

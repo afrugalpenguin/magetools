@@ -28,8 +28,8 @@ Forever is the `camelot` game type on the retail codebase.
 - **Compat_Forever.lua** (loaded straight after Core.lua): sets `MageTools.isForever`;
   recreates `GetSpellInfo` (TBC return order), `GetItemIcon`, `SendChatMessage`;
   defines `MageTools:FindSpellInBook(name)` over `C_SpellBook`, skipping FutureSpell items.
-- **PopupMenu.lua**: the local spellbook scan becomes `MT:FindSpellInBook`. PopupMenu.lua
-  defines the TBC/Era version only when Compat_Forever has not already defined one.
+- **Core.lua / PopupMenu.lua**: PopupMenu's local spellbook scan moves to Core.lua as
+  `MT:FindSpellInBook` (TBC/Era version). Compat_Forever loads right after Core.lua and replaces it.
 - **TradeHelper.lua**: ignore whispers/party messages whose text or sender is secret; skip
   auto-replies under `C_ChatInfo.InChatMessagingLockdown()`. Both nil-safe on TBC/Era.
 - **APICheck_Forever.lua**: `/mgtapi` probe printing build, lockdown state, spellbook hits for

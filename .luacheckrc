@@ -10,6 +10,7 @@ globals = {
     "BINDING_HEADER_MAGETOOLS",
     "BINDING_NAME_MAGETOOLS_POPUP",
     "MageTools_TogglePopup",
+    "SLASH_MAGETOOLSAPI1",
 }
 
 read_globals = {
@@ -50,6 +51,16 @@ read_globals = {
     -- WoW Container API
     "C_Container",
     "DeleteCursorItem",
+
+    -- WoW Forever (retail-based) APIs
+    "C_ChatInfo",
+    "C_Item",
+    "C_Spell",
+    "C_SpellBook",
+    "Enum",
+    "GetBuildInfo",
+    "IsInInstance",
+    "issecretvalue",
 
     -- WoW Chat/Trade API
     "SendChatMessage",
@@ -106,6 +117,16 @@ ignore = {
     "431",  -- Shadowing upvalue
     "432",  -- Shadowing upvalue argument
     "611",  -- Line contains only whitespace
+}
+
+-- The Forever compatibility layer recreates TBC globals the client lacks
+files["Compat_Forever.lua"] = {
+    globals = { "GetSpellInfo", "GetItemIcon", "SendChatMessage" },
+}
+
+files["tests/**/*.lua"] = {
+    std = "+busted",
+    globals = { "_G", "MageToolsDB", "StubObject" },
 }
 
 exclude_files = {
